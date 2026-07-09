@@ -83,6 +83,36 @@ You need to provide API keys for the data sources and the LLM provider.
 3. **Access the application:**
    Open [http://localhost:5173](http://localhost:5173) in your browser.
 
+## Deployment Readiness
+
+When deploying this application to production (e.g., Vercel, Render, or Heroku), ensure the following:
+
+1. **Client Environment Variables:**
+   - `VITE_API_URL` (Must point to your production backend URL, e.g., `https://your-api.com`)
+2. **Server Environment Variables:**
+   - `QWENCLOUD_API_KEY`
+   - `ALPHA_VANTAGE_API_KEY`
+   - `FINNHUB_API_KEY`
+   - `NODE_ENV=production`
+   - `CLIENT_URL` (Must point to your production frontend URL to configure CORS properly)
+   
+   > **⚠️ CRITICAL WARNING:** Your `.env` files and real API keys must remain strictly local and ignored by git. Never commit real API keys to version control. Set them securely via your hosting provider's dashboard.
+
+3. **Building the Client:**
+   The frontend is a Vite React app. Build it for production with:
+   ```bash
+   cd client
+   npm run build
+   ```
+   *Note: You may see a chunk size warning due to `@react-pdf/renderer`. This is expected and mitigated by dynamic imports.*
+
+4. **Running Server Tests:**
+   Ensure everything is passing before deployment:
+   ```bash
+   cd server
+   npm test
+   ```
+
 ## Key Decisions & Trade-offs
 
 - **Qwen Cloud vs. Direct DeepSeek Integration:** We migrated to Qwen Cloud's OpenAI-compatible endpoint to access the DeepSeek V4 models reliably. This abstracted away provider-specific SDK logic, allowing us to use standard `@langchain/openai` wrappers.
