@@ -1,0 +1,51 @@
+export const AAPL_FINNHUB_MOCK = {
+  quote: {
+    currentPrice: 220.50,
+    change: 2.50,
+    changePercent: 1.15,
+    highToday: 222.00,
+    lowToday: 218.00,
+    openToday: 219.00,
+    previousClose: 218.00,
+    timestamp: Math.floor(Date.now() / 1000),
+  },
+  news: [
+    {
+      headline: "Apple announces new AI features for iOS",
+      summary: "Apple unveiled a suite of new artificial intelligence features coming to iOS later this year, aiming to compete with Microsoft and Google.",
+      source: "Tech News",
+      date: new Date().toISOString().split('T')[0],
+      url: "https://example.com/apple-news-1",
+    },
+    {
+      headline: "Analysts upgrade Apple stock on strong iPhone sales",
+      summary: "Several Wall Street analysts upgraded their price targets for Apple citing stronger than expected demand for the latest iPhone models in Asia.",
+      source: "Financial Times",
+      date: new Date(Date.now() - 86400000).toISOString().split('T')[0],
+      url: "https://example.com/apple-news-2",
+    }
+  ],
+  financials: {
+    beta: 1.2,
+    week52High: 237.23,
+    week52Low: 164.08,
+    week52HighDate: "2024-01-01",
+    week52LowDate: "2023-01-01",
+    revenueGrowth3Y: 5.5,
+    revenueGrowth5Y: 6.0,
+    epsGrowth3Y: 10.0,
+    epsGrowthTTMYoy: 8.5,
+    peInclExtra: 32.5,
+    peTTM: 32.5,
+    pbAnnual: 45.0,
+    psAnnual: 8.0,
+    roeTTM: 150.0,
+    roaRfy: 20.0,
+    currentRatioAnnual: 1.1,
+    quickRatioAnnual: 0.9,
+    totalDebt: 100000,
+    netMarginTTM: 25.0,
+    grossMarginTTM: 44.0,
+    dividendYieldIndicatedAnnual: 0.5,
+  }
+};
