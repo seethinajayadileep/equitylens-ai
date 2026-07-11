@@ -142,9 +142,9 @@ The agent has successfully analyzed several high-profile companies. Below are su
 3. **Dynamic Agent Routing:** Currently, all 5 analysts run for every query. A more advanced "Supervisor" node could route tasks dynamically (e.g., deciding not to run a Moat Analyst if the company is a highly speculative penny stock with no moat).
 4. **Enhanced PDF Export:** The current PDF export using React-PDF is functional, but generating the PDF server-side using Puppeteer would allow for richer formatting, interactive charts, and exact visual parity with the React UI.
 
-## AI Development Logs (Bonus Requirement)
+## AI Development Logs 
 
-As mandated by the assignment guidelines, this project was built from scratch while chatting iteratively with an LLM (Claude/DeepSeek). The AI acted as a pair-programming partner to help architect the LangGraph pipeline, structure the UI, and implement the API integrations. 
+As mandated by the assignment guidelines, this project was built from scratch while chatting iteratively with an LLM (DeepSeek). The AI acted as a pair-programming partner to help architect the LangGraph pipeline, structure the UI, and implement the API integrations. 
 
 To give you complete insight into the thought process, architectural pivots, and debugging approach used to build this, **all LLM chat session transcripts and logs have been included in this repository**. 
 
